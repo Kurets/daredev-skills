@@ -58,6 +58,7 @@ Language-agnostic coding preferences. Load this whenever writing, changing, or t
 - Keep tests concise. Prefer a clear arrange/act/assert (or equivalent) without unnecessary ceremony, duplication, or setup that does not affect the outcome.
 - Do not over-test infrastructure: avoid spinning up app containers, embedded brokers, full framework contexts, or heavy integration harnesses unless I explicitly ask for that kind of test.
 - Test through the public API. Do not target private helpers directly or use reflection to reach them.
+- Do not add tests whose only assertions verify observability or historical-cleanup details — for example that a metric, log, or trace was emitted, or that a registry or list no longer contains a removed identifier — when the underlying behaviour is already covered. Add such a test only when that observability output is itself an explicit consumer-facing contract or I ask for it.
 - Cover critical paths and meaningful edge cases (e.g. null/absence, zero, negative, or alternate branches) when they matter to the behaviour under test — not every combinatorial possibility.
 - Follow the project's existing test style and libraries. Do not introduce new testing frameworks or dependencies solely to apply these preferences.
 
